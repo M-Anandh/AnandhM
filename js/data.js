@@ -87,7 +87,7 @@ window.DATA = {
         "Actively evolving: new features and fixes ship regularly."
       ],
       tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "Supabase", "PostgreSQL", "Framer Motion", "Web Audio API", "PWA", "Vercel"],
-      links: [["Live site", "inisaiLive"], ["Source on GitHub", "inisaiRepo"]],
+      links: [["Live site", "inisaiLive"]],
       gallery: [
         { src: "assets/img/inisai-home.webp", cap: "Home: personalised shelves and quick picks" },
         { src: "assets/img/inisai-discover.webp", cap: "Official collections and trending" },

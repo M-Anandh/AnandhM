@@ -9,7 +9,6 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/in/anandh-m/",
   github: "https://github.com/M-Anandh",
   inisaiLive: "https://in-isai.vercel.app/",
-  inisaiRepo: "https://github.com/M-Anandh/InIsai",
   email: "anandhm0202@gmail.com",
   // Create a form at https://formspree.io and paste its endpoint here, e.g. "https://formspree.io/f/abcdwxyz"
   formspree: "https://formspree.io/f/mqpbkoan",
