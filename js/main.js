@@ -7,6 +7,14 @@
   const ico = (n, cls = '') => `<svg class="ico ${cls}"><use href="#i-${n}"/></svg>`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tags = (arr, i = 0) => arr.map((t, k) => `<span class="tag ${(k + i) % 4 === 3 ? 'alt' : ''}">${esc(t)}</span>`).join('');
+  const tenureFrom = date => {
+    const [year, month, day] = date.split('-').map(Number);
+    const start = new Date(year, month - 1, day), now = new Date();
+    let totalMonths = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth();
+    if (now.getDate() < start.getDate()) totalMonths--;
+    totalMonths = Math.max(0, totalMonths);
+    return { start, totalMonths, years: Math.floor(totalMonths / 12), months: totalMonths % 12 };
+  };
 
   /* ---- links from config ---- */
   $$('[data-link]').forEach(a => { const k = a.dataset.link; a.href = k === 'email' ? 'mailto:' + S.email : (S[k] || '#'); });
@@ -24,10 +32,16 @@
   $('#marquee').innerHTML = [0, 1].map(() => `<span>${mq.map(esc).join('</span><span>')}</span>`).join('');
 
   /* ---- experience ---- */
+  const tcsTenure = tenureFrom(S.startDate);
+  const tcsStart = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(tcsTenure.start);
+  const tenureLabel = [
+    tcsTenure.years ? `${tcsTenure.years} yr${tcsTenure.years === 1 ? '' : 's'}` : '',
+    tcsTenure.months ? `${tcsTenure.months} mo${tcsTenure.months === 1 ? '' : 's'}` : ''
+  ].filter(Boolean).join(' ') || '0 mos';
   $('#timeline').insertAdjacentHTML('beforeend', D.experience.map(e => `
     <div class="tl-item reveal"><article class="card exp" data-tilt-soft>
       <div class="exp-top"><div><h3>${esc(e.role)}</h3><div class="org">${esc(e.org)}</div>
-        <div class="meta"><span>${ico('calendar')}${esc(e.period)}</span><span>${ico('pin')}${esc(e.place)}</span></div></div>
+        <div class="meta"><span>${ico('calendar')}${esc(e.current ? `${tcsStart} – Present · ${tenureLabel}` : e.period)}</span><span>${ico('pin')}${esc(e.place)}</span></div></div>
         ${e.current ? '<span class="now"><i class="pulse" style="background:#02131a;animation:none"></i>CURRENT</span>' : ''}</div>
       ${e.primary ? `<div class="primary">${ico('server')}<span>${esc(e.primary)}</span></div>` : ''}
       <ul>${e.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -194,8 +208,8 @@
 
   /* ---- experience counter ---- */
   (function () {
-    const ms = Date.now() - new Date(S.startDate).getTime(), yrs = ms / (365.25 * 864e5);
-    $('#stExp').textContent = yrs < 1 ? Math.max(1, Math.round(yrs * 12)) + ' mo' : yrs.toFixed(1) + '+';
+    const yrs = tcsTenure.totalMonths / 12;
+    $('#stExp').textContent = yrs < 1 ? Math.max(1, tcsTenure.totalMonths) + ' mo' : yrs.toFixed(1) + '+';
     $('#stExp').closest('.stat').querySelector('.l').textContent = yrs < 1 ? 'Months at TCS' : 'Years at TCS';
   })();
 
@@ -272,7 +286,6 @@
         setTimeout(() => { location.href = home; if (location.hash === '#home') scrollTo({ top: 0, behavior: 'smooth' }); btn.disabled = false; say(''); }, 1800);
       } catch (err) { btn.disabled = false; say('Something went wrong. Please try again, or use the email address above.', 'err'); }
     });
-    const rp = $('#replay'); if (rp) rp.addEventListener('click', () => { try { sessionStorage.removeItem('introSeen'); } catch (e) { } location.hash = ''; location.reload(); });
   })();
 
   /* ---- hero portrait 3D tilt (pointer anywhere in hero, or device tilt) ---- */

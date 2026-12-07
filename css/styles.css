@@ -279,7 +279,18 @@ section{position:relative;padding:120px 0}
 /* ============ Footer ============ */
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:.88rem}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.foot a:hover{color:var(--cyan)}
+.foot-copy{color:var(--text);font-weight:500}
+.foot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.foot-link{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 .78rem var(--f-mono);transition:color .25s,border-color .25s,background .25s,transform .25s}
+.foot-link .ico{width:15px;height:15px}
+.foot-link.is-highlighted{color:var(--cyan);border-color:rgba(59,227,255,.32);background:rgba(59,227,255,.06)}
+.foot-link[data-link="inisaiLive"]{color:var(--text)}
+.foot-link:hover{transform:translateY(-2px)}
+.foot-link[data-link="linkedin"]:hover{color:#70b7ff;border-color:rgba(112,183,255,.6);background:rgba(112,183,255,.12)}
+.foot-link[data-link="github"]:hover{color:#d2a8ff;border-color:rgba(210,168,255,.6);background:rgba(210,168,255,.12)}
+.foot-link[data-link="inisaiLive"]:hover{color:var(--mint);border-color:rgba(93,255,176,.6);background:rgba(93,255,176,.12)}
+.foot-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:820px){.foot-actions{flex-basis:100%;padding-right:58px}}
 .to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(10,15,26,.8);border:1px solid var(--line-2);backdrop-filter:blur(10px);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 .to-top:hover{border-color:var(--cyan);color:var(--cyan)}
@@ -429,8 +440,6 @@ canvas.trail{position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-
 .proj-grid{grid-template-columns:repeat(2,1fr)!important}
 @media (max-width:680px){.proj-grid{grid-template-columns:1fr!important}}
 .pcard-art{height:200px}
-.replay{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}
-.replay:hover{color:var(--cyan)}
 .contact-cards .ccard:first-child{grid-column:1/-1}
 .ccard b{overflow-wrap:anywhere}
 

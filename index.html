@@ -110,7 +110,7 @@ try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motio
       </div>
       <div class="focus-cards">
         <div class="card focus reveal" style="--d:.1s" data-tilt><div class="ico-wrap"><svg class="ico"><use href="#i-server"/></svg></div><h3>Backend Engineering</h3><p>Java, Spring Boot, microservices, REST APIs and PostgreSQL-backed applications.</p></div>
-        <div class="card focus two reveal" style="--d:.2s" data-tilt><div class="ico-wrap"><svg class="ico"><use href="#i-bot"/></svg></div><h3>AI Agent Development</h3><p>Agentic workflows, MCP tooling and AI-assisted automation engineering.</p></div>
+        <div class="card focus two reveal" style="--d:.2s" data-tilt><div class="ico-wrap"><svg class="ico"><use href="#i-bot"/></svg></div><h3>AI Agent Development</h3><p>Developing AI-agent workflows to automate repetitive backend and API development tasks, such as generating business-logic files and reusable skill files—reducing boilerplate and helping engineers focus on core requirements.</p></div>
       </div>
     </div>
     <div class="stats" id="stats">
@@ -204,8 +204,12 @@ try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motio
 
 <footer>
   <div class="container foot">
-    <span>© <span id="yr"></span> Anandh M · Chennai, India</span>
-    <span><button class="replay" id="replay" type="button">Replay intro</button> · <a data-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a data-link="github" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="inisaiLive" target="_blank" rel="noopener noreferrer">InIsai</a></span>
+    <span class="foot-copy">© <span id="yr"></span> Anandh M · Chennai, India</span>
+    <nav class="foot-actions" aria-label="Social links">
+      <a class="foot-link is-highlighted" data-link="linkedin" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="foot-link is-highlighted" data-link="github" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      <a class="foot-link" data-link="inisaiLive" target="_blank" rel="noopener noreferrer">InIsai<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </nav>
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></button>
