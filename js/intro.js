@@ -16,24 +16,24 @@
   async function type(cmd) {
     const d = line('<span class="ps"><b>anandh</b>@macbook <em>~</em> %</span> <span class="cmd"></span><i class="blk"></i>');
     const c = d.querySelector('.cmd');
-    for (const ch of cmd) { if (skipped) break; c.textContent += ch; await wait(26 + Math.random() * 38); }
+    for (const ch of cmd) { if (skipped) break; c.textContent += ch; await wait(7 + Math.random() * 9); }
     if (skipped) c.textContent = cmd;
     d.querySelector('.blk').remove();
   }
-  const out = async (html, ms = 160) => { line(html, 'out'); if (!skipped) await wait(ms); };
+  const out = async (html, ms = 70) => { line(html, 'out'); if (!skipped) await wait(ms); };
 
   async function bar() {
     const d = line('<span class="bar">[<span class="fill"></span>]</span> <span class="pct">0%</span> <span class="msg">booting portfolio…</span>', 'out');
     const fill = d.querySelector('.fill'), pct = d.querySelector('.pct'), msg = d.querySelector('.msg');
     const steps = ['loading experience…', 'compiling projects…', 'wiring 3D scene…', 'almost there…'];
-    const N = 24; for (let i = 1; i <= N; i++) { fill.textContent = '█'.repeat(i) + '░'.repeat(N - i); pct.textContent = Math.round(i / N * 100) + '%'; msg.textContent = steps[Math.min(3, (i / N * 4) | 0)]; if (!skipped) await wait(42); }
+    const N = 14; for (let i = 1; i <= N; i++) { fill.textContent = '█'.repeat(i) + '░'.repeat(N - i); pct.textContent = Math.round(i / N * 100) + '%'; msg.textContent = steps[Math.min(3, (i / N * 4) | 0)]; if (!skipped) await wait(22); }
   }
 
   function finish() {
     if (finished) return; finished = true; clearInterval(ci);
     try { sessionStorage.setItem('introSeen', '1'); } catch (e) { }
     el.classList.add('leaving');
-    setTimeout(() => { el.remove(); root.classList.remove('intro-on'); resolve(); }, 900);
+    setTimeout(() => { el.remove(); root.classList.remove('intro-on'); resolve(); }, 450);
   }
   const doSkip = () => { skipped = true; };
   skip.addEventListener('click', e => { e.stopPropagation(); doSkip(); });
@@ -41,14 +41,14 @@
   el.addEventListener('click', doSkip);
 
   (async function run() {
-    await wait(350);
-    line('Last login: ' + new Date().toString().slice(0, 24) + ' on ttys001', 'dim'); await wait(260);
+    await wait(120);
+    line('Last login: ' + new Date().toString().slice(0, 24) + ' on ttys001', 'dim'); await wait(100);
     await type('whoami'); await out('<span class="hl">Anandh M</span> — Backend Developer | AI Agent Developer');
     await type('cat role.txt'); await out('Tata Consultancy Services (TCS) · Chennai, India');
-    await type('ls ./stack'); await out('<span class="c1">java</span>  <span class="c2">spring-boot</span>  <span class="c1">microservices</span>  <span class="c2">postgresql</span>  <span class="c1">agentic-ai</span>  <span class="c2">playwright</span>', 260);
+    await type('ls ./stack'); await out('<span class="c1">java</span>  <span class="c2">spring-boot</span>  <span class="c1">microservices</span>  <span class="c2">postgresql</span>  <span class="c1">agentic-ai</span>  <span class="c2">playwright</span>', 120);
     await type('./launch-portfolio.sh'); await bar();
-    await out('<span class="ok">✔</span> Ready. Welcome to my portfolio.', 650);
+    await out('<span class="ok">✔</span> Ready. Welcome to my portfolio.', 250);
     finish();
   })();
-  setTimeout(finish, 20000); // failsafe
+  setTimeout(finish, 6000); // failsafe
 })();

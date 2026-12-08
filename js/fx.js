@@ -12,8 +12,8 @@
   if (bg) {
     const ctx = bg.getContext('2d'); let W, H, dpr, parts = [], stars = [], nextStar = 1800;
     function size() {
-      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; bg.width = W * dpr; bg.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(110, Math.round(W * H / 14000));
+      dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; bg.width = W * dpr; bg.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(70, Math.round(W * H / 20000));
       parts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .4, z: Math.random() * .8 + .2, c: Math.random() < .25 ? '93,255,176' : '59,227,255' }));
     }
     size(); addEventListener('resize', size);
@@ -84,7 +84,7 @@
   /* ---------- Sparkle trail ---------- */
   const tr = document.createElement('canvas'); tr.className = 'trail'; document.body.appendChild(tr);
   const tc = tr.getContext('2d'); let sp = [], tw, th, td;
-  function tsize() { td = Math.min(devicePixelRatio || 1, 2); tw = innerWidth; th = innerHeight; tr.width = tw * td; tr.height = th * td; tc.setTransform(td, 0, 0, td, 0, 0); }
+  function tsize() { td = Math.min(devicePixelRatio || 1, 1.5); tw = innerWidth; th = innerHeight; tr.width = tw * td; tr.height = th * td; tc.setTransform(td, 0, 0, td, 0, 0); }
   tsize(); addEventListener('resize', tsize);
   let lx = 0, ly = 0, cleared = false; const hist = [];
   addEventListener('pointermove', e => {
