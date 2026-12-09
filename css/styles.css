@@ -530,3 +530,7 @@ pre.code{margin:0;padding:18px 18px 8px;overflow-x:auto;font:400 .8rem/1.65 var(
 .aurora::after{background:radial-gradient(ellipse 50% 45% at 70% 25%,rgba(91,75,255,.26),transparent 70%)}
 .card{background:linear-gradient(180deg,rgba(32,46,68,.7),rgba(20,30,48,.66))}
 @media (max-width:900px){.aurora,.blob{display:block}.blob.b1{width:560px;height:560px}.blob.b2{width:520px;height:520px}.blob.b3{width:460px;height:460px}.ambient::before{display:block}}
+/* ============ Round 8: GPU-friendly spinning rings ============ */
+.photo-border::after{animation:spin2 7s linear infinite;will-change:transform}
+.cur-ring::before{animation:spin2 3s linear infinite}
+.is-off,.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}

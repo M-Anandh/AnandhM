@@ -291,11 +291,19 @@
   /* ---- hero portrait 3D tilt (pointer anywhere in hero, or device tilt) ---- */
   (function () {
     const pc = $('#photoCard'), frame = $('.photo-frame'); if (reduce) return;
-    const hero = $('#home'); let on = false;
+    const hero = $('#home'); let on = false, heroVis = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { heroVis = es[0].isIntersecting; }).observe(hero);
     function set(x, y) { pc.classList.remove('resting'); pc.style.transform = `rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`; frame.style.setProperty('--gx', (50 + x * 40) + '%'); frame.style.setProperty('--gy', (30 + y * 40) + '%'); }
     hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; on = true; const r = $('#stage').getBoundingClientRect(); set(Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2))), Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)))); });
     hero.addEventListener('pointerleave', () => { on = false; pc.classList.add('resting'); pc.style.transform = ''; });
     // idle sway so the 3D reads even on touch / when the pointer is still
-    let t0 = performance.now(); (function sway(t) { requestAnimationFrame(sway); if (on) return; const k = (t - t0) / 1000; pc.classList.remove('resting'); pc.style.transform = `rotateY(${(Math.sin(k * .8) * 6).toFixed(2)}deg) rotateX(${(Math.cos(k * .6) * 3).toFixed(2)}deg)`; })(t0);
+    let t0 = performance.now(); (function sway(t) { requestAnimationFrame(sway); if (on || !heroVis || document.hidden) return; const k = (t - t0) / 1000; pc.classList.remove('resting'); pc.style.transform = `rotateY(${(Math.sin(k * .8) * 6).toFixed(2)}deg) rotateX(${(Math.cos(k * .6) * 3).toFixed(2)}deg)`; })(t0);
+  })();
+
+  /* pause CSS animations in sections that are scrolled out of view */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '150px' });
+    document.querySelectorAll('section, footer').forEach(s => io.observe(s));
   })();
 })();
