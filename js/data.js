@@ -154,7 +154,7 @@ window.DATA = {
 
   // Edit the exact official titles / add issuer, date or link later.
   certifications: [
-    { title: "GH-300", sub: "" },
+    { title: "GH-300: GitHub Copilot", sub: "" },
     { title: "Claude Certified Developer Foundation", sub: "" }
   ]
 };
